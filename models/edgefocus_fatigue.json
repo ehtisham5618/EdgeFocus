@@ -1,0 +1,83 @@
+{
+  "model": "LogReg",
+  "quantization": "float32",
+  "features": [
+    "perclos",
+    "blink_rate",
+    "blink_dur_mean",
+    "long_closure_frac",
+    "max_closure_s",
+    "ear_mean",
+    "ear_std",
+    "ear_p10",
+    "blink_score_mean",
+    "eye_asym",
+    "yawn_rate",
+    "jaw_open_mean",
+    "mar_std",
+    "pitch_mean",
+    "pitch_std",
+    "yaw_std",
+    "roll_abs_mean",
+    "head_motion",
+    "gaze_x_std",
+    "gaze_y_mean",
+    "face_missing_frac"
+  ],
+  "classes": [
+    "alert",
+    "low_vigilant",
+    "drowsy"
+  ],
+  "severity": [
+    0.0,
+    0.5,
+    1.0
+  ],
+  "window_s": 30,
+  "input_rates_fps": [
+    15,
+    7.5,
+    5
+  ],
+  "input_mode": "generic",
+  "baseline_s": null,
+  "size_bytes": 1568,
+  "trained_on": {
+    "windows_total": 28482,
+    "windows_used": 28479,
+    "subjects": 58,
+    "videos": 158,
+    "folds": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "class_counts_15fps": [
+      3248,
+      3209,
+      3036
+    ]
+  },
+  "cv": {
+    "train_s_mean": 18.630237531661987,
+    "infer_ms_mean": 0.011649534319735122,
+    "accuracy_mean": 0.45421739739671685,
+    "precision_macro_mean": 0.450832046944015,
+    "recall_macro_mean": 0.4528396395058719,
+    "f1_macro_mean": 0.4358492090092394,
+    "roc_auc_ovr_mean": 0.6432655528577277,
+    "pr_auc_macro_mean": 0.48199132517039567,
+    "bin_accuracy_mean": 0.6910226349988727,
+    "bin_precision_mean": 0.7248238276458481,
+    "bin_recall_mean": 0.624005371086781,
+    "bin_f1_mean": 0.6559970618644961,
+    "bin_roc_auc_mean": 0.7869197303640527,
+    "bin_pr_auc_mean": 0.7963930683920337,
+    "video_accuracy_mean": 0.492907329598506,
+    "video_f1_macro_mean": 0.47206409468248206,
+    "n_videos_mean": 31.6
+  }
+}

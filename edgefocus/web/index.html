@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EdgeFocus Monitor</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='%2322c55e'/><circle cx='16' cy='16' r='6' fill='%230b1220'/></svg>">
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="16" cy="16" r="5.5" fill="currentColor"/></svg>
+    <div>
+      <h1>EdgeFocus</h1>
+      <p>Privacy-preserving posture, fatigue &amp; distraction monitoring</p>
+    </div>
+  </div>
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="live" role="tab">Live monitor</button>
+    <button class="tab" data-tab="bench" role="tab">Benchmarks</button>
+  </nav>
+  <div class="device" id="device">
+    <span class="dot" id="conn-dot"></span>
+    <span id="device-name">connecting…</span>
+  </div>
+</header>
+
+<div id="alert-banner" class="alert-banner hidden" role="alert"></div>
+
+<main id="tab-live" class="tabpanel">
+  <section class="controls card">
+    <div class="segmented" id="mode-switch" role="radiogroup" aria-label="Inference path">
+      <button data-mode="edge" class="seg active">Edge (on-device)</button>
+      <button data-mode="cloud-features" class="seg">Cloud · features</button>
+      <button data-mode="cloud-frames" class="seg">Cloud · frames</button>
+    </div>
+    <div class="control-actions">
+      <label class="switch"><input type="checkbox" id="privacy"><span class="slider"></span><span>Privacy view</span></label>
+      <button class="btn" id="calibrate">Calibrate posture</button>
+      <button class="btn ghost" id="mute" aria-pressed="false">Sound on</button>
+    </div>
+  </section>
+
+  <section class="grid-main">
+    <div class="card video-card">
+      <div class="video-wrap">
+        <img id="video" src="/stream.mjpg" alt="Annotated camera view">
+        <div class="state-chip" id="state-chip"><span class="state-dot"></span><span id="state-text">Starting</span></div>
+        <div class="video-meta">
+          <span class="pill" id="pill-fps">— fps</span>
+          <span class="pill" id="pill-lat">— ms</span>
+          <span class="pill" id="pill-mode">edge</span>
+        </div>
+        <div class="calib-hint hidden" id="calib-hint">Calibrating — sit upright and face the screen</div>
+      </div>
+      <div class="reasons" id="reasons"></div>
+    </div>
+
+    <div class="side">
+      <div class="card">
+        <div class="card-head"><h2>Fatigue level</h2><span class="muted" id="model-name"></span></div>
+        <div class="gauge-row">
+          <svg viewBox="0 0 200 120" class="gauge" aria-label="Fatigue gauge">
+            <path d="M20 100 A80 80 0 0 1 180 100" class="gauge-bg"/>
+            <path d="M20 100 A80 80 0 0 1 180 100" class="gauge-fg" id="gauge-fg"/>
+            <text x="100" y="92" text-anchor="middle" class="gauge-val" id="gauge-val">—</text>
+            <text x="100" y="112" text-anchor="middle" class="gauge-lbl">0 alert · 1 drowsy</text>
+          </svg>
+          <div class="probs" id="probs"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2>Live signals</h2></div>
+        <div class="signals">
+          <div class="sig"><span>Eye openness (EAR)</span><b id="s-ear">—</b><div class="bar"><i id="b-ear"></i></div></div>
+          <div class="sig"><span>Eyes closed</span><b id="s-closed">—</b><div class="bar"><i id="b-closed"></i></div></div>
+          <div class="sig"><span>Mouth open (yawn)</span><b id="s-jaw">—</b><div class="bar"><i id="b-jaw"></i></div></div>
+          <div class="sig"><span>Head yaw / pitch</span><b id="s-pose">—</b></div>
+          <div class="sig"><span>Neck inclination</span><b id="s-neck">—</b></div>
+          <div class="sig"><span>Yawns this session</span><b id="s-yawns">0</b></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid-bottom">
+    <div class="card span2">
+      <div class="card-head"><h2>Fatigue timeline</h2><span class="muted">last 5 minutes</span></div>
+      <div class="chart-box"><canvas id="timeline"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h2>End-to-end latency</h2><span class="muted">per frame (ms)</span></div>
+      <div class="chart-box"><canvas id="latency"></canvas></div>
+    </div>
+  </section>
+
+  <section class="kpis">
+    <div class="kpi"><span>Latency p50 / p95</span><b id="k-lat">—</b></div>
+    <div class="kpi"><span>Throughput</span><b id="k-fps">—</b></div>
+    <div class="kpi"><span>CPU (of device quota)</span><b id="k-cpu">—</b></div>
+    <div class="kpi"><span>Memory (RSS)</span><b id="k-ram">—</b></div>
+    <div class="kpi"><span>Uplink per frame</span><b id="k-up">—</b></div>
+    <div class="kpi privacy-kpi"><span>Data sent off-device</span><b id="k-total">—</b></div>
+  </section>
+
+  <section class="grid-bottom">
+    <div class="card span2">
+      <div class="card-head"><h2>Latency breakdown</h2><span class="muted">mean ms, current path</span></div>
+      <div class="breakdown" id="breakdown"></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h2>Alerts</h2><span class="muted" id="alert-count">0</span></div>
+      <ul class="events" id="events"><li class="muted">No alerts yet</li></ul>
+    </div>
+  </section>
+</main>
+
+<main id="tab-bench" class="tabpanel hidden">
+  <section class="card">
+    <div class="card-head"><h2>Edge vs cloud benchmark</h2><span class="muted">from results/ (python -m benchmark.analyze)</span></div>
+    <div class="bench-table" id="bench-table"><p class="muted">Loading benchmark results…</p></div>
+  </section>
+  <section class="figs" id="figs"></section>
+</main>
+
+<footer class="foot">EdgeFocus · raw video is processed on the device and never stored · <span id="version"></span></footer>
+<script src="/static/vendor/chart.umd.min.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>
