@@ -1,0 +1,30 @@
+{
+ "device": "pi4sim-r0",
+ "mode": "cloud-frames",
+ "profile": "broadband",
+ "frames": 600,
+ "wall_s": 54.8683855559575,
+ "fps": 10.93525887303701,
+ "lat_mean": 90.98164833333334,
+ "lat_p50": 91.8505,
+ "lat_p95": 110.86984999999997,
+ "lat_p99": 125.02065999999996,
+ "lat_std": 15.502531138090848,
+ "cpu_pct_of_quota": 26.6443643849717,
+ "cpu_cores_used": 0.07726865671641792,
+ "rss_mb_mean": 422.90234375,
+ "rss_mb_max": 422.90234375,
+ "bytes_up_per_frame": 62594.806666666664,
+ "bytes_down_per_frame": 1548.99,
+ "cloud_cpu_pct": 5.577083333333333,
+ "cpu_quota_cores": 0.29,
+ "machine": "x86_64",
+ "frame_read_ms_mean": 20.704853266737093,
+ "breakdown": {
+  "encode_ms": 2.7550049999999997,
+  "rtt_ms": 88.12704833333332,
+  "server_ms": 28.93855166666667,
+  "network_ms": 59.18849000000001,
+  "vision_ms": 25.245848333333335
+ }
+}

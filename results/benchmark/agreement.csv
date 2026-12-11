@@ -1,0 +1,11 @@
+mode,profile,state_agreement,fatigue_mae
+cloud-features,broadband,1.0,3.333333333332966e-06
+cloud-features,constrained,1.0,3.333333333332966e-06
+cloud-features,lan,1.0,3.333333333332966e-06
+cloud-features,lte,1.0,3.333333333332966e-06
+cloud-features,none,1.0,3.333333333332966e-06
+cloud-frames,broadband,1.0,0.006786666666666676
+cloud-frames,constrained,1.0,0.006786666666666676
+cloud-frames,lan,1.0,0.006786666666666676
+cloud-frames,lte,1.0,0.006786666666666676
+cloud-frames,none,1.0,0.006786666666666676

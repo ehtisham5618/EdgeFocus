@@ -1,0 +1,34 @@
+[
+ {
+  "file": "bench_latency.png",
+  "caption": "End-to-end latency per frame vs network profile"
+ },
+ {
+  "file": "bench_breakdown.png",
+  "caption": "Where the time goes in each path"
+ },
+ {
+  "file": "bench_bandwidth.png",
+  "caption": "Uplink data volume per hour"
+ },
+ {
+  "file": "bench_resources.png",
+  "caption": "Device CPU and memory per path"
+ },
+ {
+  "file": "bench_sensitivity.png",
+  "caption": "Edge latency vs CPU quota (repeated runs)"
+ },
+ {
+  "file": "cls_models.png",
+  "caption": "Classifier comparison, UTA-RLDD 5-fold CV"
+ },
+ {
+  "file": "cls_confusion.png",
+  "caption": "Confusion matrix of the deployed model"
+ },
+ {
+  "file": "cls_rates.png",
+  "caption": "Robustness to device frame rate"
+ }
+]

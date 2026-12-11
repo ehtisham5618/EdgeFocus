@@ -1,0 +1,13 @@
+Device,Path,Network,p50 latency (ms),p95 latency (ms),FPS,Device CPU (cores),Device RAM (MB),Uplink (KB/frame),Uplink (MB/h @15fps)
+pi4-arm64,Edge (on-device),no shaping,5908.62,8050.96,0.2,0.0,480.22,0.0,0.0
+pi4sim,Edge (on-device),no shaping,92.48,141.11,12.32,0.28,457.08,0.0,0.0
+pi4sim,Cloud · features,no shaping,100.13,148.83,11.25,0.28,457.04,0.52,27.58
+pi4sim,Cloud · features,LAN,99.67,136.66,11.44,0.28,465.99,0.52,27.58
+pi4sim,Cloud · features,Broadband,123.94,172.78,8.6,0.23,476.62,0.52,27.58
+pi4sim,Cloud · features,4G/LTE,156.36,219.13,6.35,0.19,481.32,0.52,27.58
+pi4sim,Cloud · features,Constrained,250.1,312.52,4.02,0.12,471.52,0.52,27.58
+pi4sim,Cloud · frames,no shaping,36.64,47.29,30.91,0.16,468.89,61.13,3223.53
+pi4sim,Cloud · frames,LAN,43.63,61.36,23.92,0.14,456.6,61.13,3223.53
+pi4sim,Cloud · frames,Broadband,91.85,110.87,11.01,0.08,432.61,61.13,3223.53
+pi4sim,Cloud · frames,4G/LTE,148.97,173.8,6.61,0.05,440.65,61.13,3223.53
+pi4sim,Cloud · frames,Constrained,466.02,656.36,1.96,0.02,430.58,61.13,3223.53

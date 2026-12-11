@@ -1,0 +1,35 @@
+% EdgeFocus architecture (full width). Requires tikz with positioning, arrows.meta, fit, backgrounds.
+\begin{tikzpicture}[
+  font=\footnotesize,
+  >={Stealth[length=2mm]},
+  box/.style={draw=black!70, rounded corners=2pt, align=center, minimum height=9mm, inner sep=3pt, fill=white},
+  edge/.style={box, fill=blue!6},
+  cloud/.style={box, fill=orange!8},
+  note/.style={font=\scriptsize, text=black!70, align=center},
+]
+% --- edge device pipeline
+\node[edge, text width=15mm] (cam) {Camera\\640$\times$480\\15 fps};
+\node[edge, text width=22mm, right=4mm of cam] (lm) {MediaPipe Face\\Landmarker (478 pts,\\blendshapes, pose\\matrix) + Pose Lite};
+\node[edge, text width=19mm, right=4mm of lm] (ff) {Per-frame\\features (19)\\EAR, blink, jaw,\\yaw/pitch, gaze,\\neck angle};
+\node[edge, text width=18mm, right=4mm of ff] (win) {30\,s window\\(21 features):\\PERCLOS, blinks,\\yawns, head\\motion};
+\node[edge, text width=17mm, right=4mm of win] (tfl) {TFLite\\fatigue model\\(alert / low-vig. /\\drowsy)};
+\node[edge, text width=19mm, right=4mm of tfl] (rules) {Calibrated rule\\engine: microsleep,\\distraction,\\posture, fatigue};
+\node[edge, text width=17mm, right=4mm of rules] (ui) {Local dashboard\\+ alerts\\(state only\\leaves device)};
+\draw[->] (cam) -- (lm);
+\draw[->] (lm) -- (ff);
+\draw[->] (ff) -- (win);
+\draw[->] (win) -- (tfl);
+\draw[->] (tfl) -- (rules);
+\draw[->] (rules) -- (ui);
+\draw[->] (ff.north) to[out=30, in=150] node[note, above, pos=0.5]{per-frame cues (microsleep, gaze, posture)} (rules.north);
+\begin{scope}[on background layer]
+  \node[draw=blue!50, dashed, rounded corners=4pt, fit=(cam)(ui)(lm), inner sep=5pt,
+        label={[note, anchor=south west]north west:\textbf{Edge device (simulated Raspberry Pi 4B)}}] (dev) {};
+\end{scope}
+% --- cloud baseline
+\node[cloud, text width=40mm, below=14mm of win] (srv) {Flask cloud service (Waitress, laptop)\\same pipeline, one engine per session};
+\node[note, below=1mm of srv] {tc/netem link: LAN, broadband, LTE, constrained};
+\draw[->, dashed, orange!80!black] (cam.south) |- node[note, pos=0.72, above]{cloud-frames: JPEG $\approx$59\,KB/frame} ([yshift=2mm]srv.west);
+\draw[->, dashed, teal!70!black] (ff.south) |- node[note, pos=0.3, left]{cloud-features: $\approx$0.5\,KB/frame} ([yshift=-2mm]srv.west);
+\draw[->, dashed, black!60] (srv.east) -| node[note, pos=0.25, above]{state JSON} (rules.south);
+\end{tikzpicture}

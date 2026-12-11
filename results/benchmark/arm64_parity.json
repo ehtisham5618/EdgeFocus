@@ -1,0 +1,6 @@
+{
+ "frames": 300,
+ "state_agreement": 1.0,
+ "fatigue_mae": 0.005510000000000009,
+ "fatigue_max_abs_diff": 0.0131
+}

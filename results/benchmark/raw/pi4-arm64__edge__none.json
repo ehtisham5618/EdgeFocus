@@ -1,0 +1,31 @@
+{
+ "device": "pi4-arm64",
+ "mode": "edge",
+ "profile": "none",
+ "frames": 300,
+ "wall_s": 1491.3851462759958,
+ "fps": 0.20115528222143228,
+ "lat_mean": 4971.100976666666,
+ "lat_p50": 5908.6245,
+ "lat_p95": 8050.960600000001,
+ "lat_p99": 12044.624829999997,
+ "lat_std": 2453.090461602257,
+ "cpu_pct_of_quota": 0.0,
+ "cpu_cores_used": 0.0,
+ "rss_mb_mean": 480.2212877271969,
+ "rss_mb_max": 483.96875,
+ "bytes_up_per_frame": 0.0,
+ "bytes_down_per_frame": 0.0,
+ "cloud_cpu_pct": null,
+ "cpu_quota_cores": 4.0,
+ "machine": "aarch64",
+ "frame_read_ms_mean": 66.13907381667862,
+ "breakdown": {
+  "face_ms": 2791.9479033333337,
+  "pose_ms": 2161.582223333334,
+  "features_ms": 6.8710466666666665,
+  "vision_ms": 4967.30825,
+  "classify_ms": 0.06629,
+  "decide_ms": 2.4968866666666667
+ }
+}
