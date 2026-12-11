@@ -1,0 +1,49 @@
+# EdgeFocus runtime configuration. Every value here is read by edgefocus.config.
+# Thresholds were chosen from the literature (EAR/PERCLOS) and from the UTA-RLDD
+# training split; see docs/ARCHITECTURE.md for the rationale of each one.
+
+models:
+  face_landmarker: models/face_landmarker.task
+  pose_landmarker: models/pose_landmarker_lite.task
+  classifier: models/edgefocus_fatigue.tflite
+  classifier_meta: models/edgefocus_fatigue.json
+  # Subject-calibrated model, used after the personal alert baseline is collected
+  classifier_personal: models/edgefocus_fatigue_personal.tflite
+  classifier_personal_meta: models/edgefocus_fatigue_personal.json
+
+camera:
+  width: 640
+  height: 480
+  fps: 15
+  jpeg_quality: 80
+
+landmarks:
+  use_pose: true            # MediaPipe Pose for posture cues (shoulders/ears)
+  pose_every_n: 2           # run pose on every n-th frame (posture changes slowly)
+
+features:
+  eye_closed_blink: 0.55    # blendshape eyeBlink score above which an eye counts as closed
+  yawn_jaw_open: 0.55       # blendshape jawOpen score above which the mouth counts as a yawn
+  yawn_min_s: 1.5           # a yawn must last this long
+
+window:
+  length_s: 30              # temporal window fed to the fatigue classifier
+  min_fill_s: 10            # classify only once this much history exists
+  stride_s: 1.0             # re-classify every stride_s seconds
+
+rules:
+  microsleep_s: 1.2         # continuous eye closure that triggers a drowsiness alert
+  distraction_yaw_deg: 28   # |head yaw| beyond this = looking away
+  distraction_pitch_deg: -20  # head pitch below this (looking down, e.g. phone)
+  gaze_offset: 0.32         # normalised iris offset beyond this = eyes off screen
+  distraction_s: 2.5        # sustained look-away time before 'distracted'
+  posture_neck_deg: 18      # neck inclination beyond the calibrated baseline
+  posture_drop: 0.12        # head drop relative to shoulders (fraction of shoulder width)
+  posture_s: 5.0            # sustained deviation before 'bad posture'
+  fatigue_prob: 0.60        # classifier probability for 'fatigued'
+  fatigue_s: 10.0           # sustained fatigue probability before raising state
+  alert_cooldown_s: 8.0     # minimum time between two alerts of the same kind
+
+cloud:
+  url: http://cloud:8000
+  timeout_s: 5.0

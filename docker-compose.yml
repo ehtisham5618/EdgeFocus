@@ -1,0 +1,73 @@
+# EdgeFocus simulation environment (see docs/SIMULATOR.md).
+#
+#   docker compose up -d --build            # simulated Pi 4 (edge) + Flask cloud
+#   python -m edgefocus.camera_bridge       # on the host: feed the laptop webcam
+#   open http://localhost:5000              # device dashboard
+#
+#   docker compose --profile arm64 up -d edge-arm64   # same software on emulated aarch64
+#
+# Raspberry Pi 4B envelope: 4 cores (cpuset), 4 GB RAM, no swap, and a CPU
+# quota equal to the per-core speed ratio r of a Pi 4 core (Cortex-A72 @1.5 GHz)
+# to one host core (i5-8350U): Geekbench 5 single-core 232 vs ~800 => r = 0.29.
+# The EdgeFocus pipeline is essentially serial (measured: ~1.05 cores busy), and
+# a CFS quota cannot slow down a single thread unless it is below one core, so
+# quota = r (not 4r) is what reproduces Pi-speed execution of the serial path.
+# PI_CPU_QUOTA is in microseconds per 10 ms period (2900 = 0.29 cores).
+# Recompute for another host CPU: PI_CPU_QUOTA = 10000 * 232 / <its GB5 single-core>.
+
+x-device: &device
+  image: edgefocus:latest
+  build:
+    context: .
+    dockerfile: simulator/Dockerfile
+  cap_add: [NET_ADMIN]          # needed by netem to shape the edge->cloud link
+  sysctls:
+    # A streaming client keeps its congestion window between frames.
+    net.ipv4.tcp_slow_start_after_idle: 0
+  environment:
+    EDGEFOCUS_CLOUD_URL: http://cloud:8000
+  volumes:
+    - ./results:/app/results
+    - ./data/bench:/app/data/bench:ro
+
+services:
+  cloud:
+    image: edgefocus:latest
+    build:
+      context: .
+      dockerfile: simulator/Dockerfile
+    command: ["python", "-m", "edgefocus.cloud_server", "--port", "8000"]
+    environment:
+      EDGEFOCUS_DEVICE: "Cloud server (laptop, Flask)"
+    ports: ["8000:8000"]
+    # The "cloud" gets the laptop's full resources, as in the proposal.
+
+  edge:
+    <<: *device
+    environment:
+      EDGEFOCUS_CLOUD_URL: http://cloud:8000
+      EDGEFOCUS_DEVICE: "Raspberry Pi 4B (simulated, x86 resource envelope)"
+    cpuset: "0-3"
+    cpu_period: 10000
+    cpu_quota: ${PI_CPU_QUOTA:-2900}
+    mem_limit: 4g
+    memswap_limit: 4g
+    ports: ["5000:5000"]
+    depends_on: [cloud]
+
+  edge-arm64:
+    <<: *device
+    platform: linux/arm64
+    image: edgefocus:arm64
+    profiles: ["arm64"]
+    environment:
+      EDGEFOCUS_CLOUD_URL: http://cloud:8000
+      EDGEFOCUS_DEVICE: "Raspberry Pi 4B (simulated, aarch64 via QEMU)"
+      # Emulate the Pi 4's exact core (ARMv8.0, no LSE atomics) instead of QEMU's
+      # default "max" CPU, so binaries that would crash on a real Pi 4 crash here too.
+      QEMU_CPU: cortex-a72
+    cpuset: "0-3"
+    mem_limit: 4g
+    memswap_limit: 4g
+    ports: ["5001:5000"]
+    depends_on: [cloud]

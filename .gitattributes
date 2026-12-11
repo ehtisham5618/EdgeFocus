@@ -1,0 +1,7 @@
+* text=auto
+*.sh text eol=lf
+simulator/* text eol=lf
+*.tflite binary
+*.task binary
+*.png binary
+*.pdf binary

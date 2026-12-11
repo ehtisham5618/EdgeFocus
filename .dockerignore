@@ -1,0 +1,12 @@
+.venv
+.git
+data
+results
+paper
+docs
+tests
+modal_jobs
+training
+**/__pycache__
+*.log
+models/*.keras

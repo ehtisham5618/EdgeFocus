@@ -1,0 +1,27 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+# Dataset-derived material is never committed (UTA-RLDD faces / licensing)
+data/
+*.log
+# LaTeX build artefacts
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz
+# large intermediate artefacts
+results/classification*/oof_predictions.parquet
+results/benchmark/raw/*__resources.csv
+bridge.log
+edge_native.log
+paper/fallback.tex
+# Course documents kept locally, not published
+/23i-2511_23i-0091_23i-0116_Proposal.pdf
+/Edge Comp -- Project Statement.pdf
+/Project_Rubrics_Edge_Computing_FA26.xlsx
+/i230116_i230091_i232511_AgenticAI_ResearchPaper.pdf

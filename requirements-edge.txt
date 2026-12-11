@@ -1,0 +1,17 @@
+# Runtime dependencies of the edge device (Raspberry Pi / simulator) and cloud server.
+# MediaPipe 1.2.3's aarch64 wheel is compiled for ARMv8.1 (LSE atomics) and aborts
+# with SIGILL on the Raspberry Pi 4's Cortex-A72 (ARMv8.0); 0.10.18 runs there.
+# This was found with the Cortex-A72 emulation (QEMU_CPU=cortex-a72), see docs/SIMULATOR.md.
+mediapipe==1.2.3; platform_machine != "aarch64"
+mediapipe==0.10.18; platform_machine == "aarch64"
+ai-edge-litert==2.4.1
+opencv-python-headless==4.12.0.88; platform_machine != "aarch64"
+opencv-python-headless==4.11.0.86; platform_machine == "aarch64"   # numpy<2 for mediapipe 0.10.18
+numpy>=1.26,<2.3
+flask==3.1.2
+waitress==3.0.2
+requests>=2.32
+pyyaml>=6.0
+psutil>=5.9
+pandas>=2.2
+pyarrow>=17

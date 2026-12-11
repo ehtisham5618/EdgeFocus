@@ -1,0 +1,13 @@
+# Full development environment (host laptop). The device/cloud runtime alone
+# needs only requirements-edge.txt.
+-r requirements-edge.txt
+opencv-python==4.12.0.88   # GUI build for the host camera bridge
+scikit-learn>=1.5
+matplotlib>=3.9
+pytest>=8
+tqdm
+# Training / TFLite export (training/train.py). Optional at runtime: if your
+# machine cannot load TensorFlow, run `modal run modal_jobs/train_modal.py`.
+# NOTE: do not install TensorFlow into the runtime venv on Windows if it fails
+# to import - MediaPipe tries to import it and will fail with it.
+# tensorflow-cpu==2.19.0

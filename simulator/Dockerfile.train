@@ -1,0 +1,9 @@
+# Reproducible training/export environment (TensorFlow CPU on Linux).
+#   docker build -f simulator/Dockerfile.train -t edgefocus-train .
+#   docker run --rm -v "${PWD}:/repo" edgefocus-train
+FROM python:3.11-slim-bookworm
+ENV PIP_NO_CACHE_DIR=1 TF_CPP_MIN_LOG_LEVEL=2 PYTHONUNBUFFERED=1
+RUN pip install tensorflow-cpu==2.19.0 ai-edge-litert==2.4.1 scikit-learn==1.6.1 \
+        "numpy<2.2" pandas pyarrow pyyaml matplotlib
+WORKDIR /repo
+CMD ["sh", "-c", "python training/build_windows.py && python training/train.py && python training/make_figures.py"]
